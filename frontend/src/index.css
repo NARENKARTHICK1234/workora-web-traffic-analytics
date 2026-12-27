@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #040814;
+    color: #f1f5f9;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(11, 19, 43, 0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.28);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.48);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(16, 26, 56, 0.68) 0%,
+      rgba(9, 15, 34, 0.72) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    box-shadow:
+      0 10px 35px rgba(2, 6, 23, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(34, 211, 238, 0.34);
+    box-shadow:
+      0 14px 40px rgba(2, 6, 23, 0.65),
+      0 0 26px rgba(6, 182, 212, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .glass-sidebar {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 13, 31, 0.92) 0%,
+      rgba(5, 10, 24, 0.94) 100%
+    );
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .input-dark {
+    @apply bg-navy-900/80 border border-slate-700/60 text-slate-100 rounded-xl px-3 py-2 text-sm
+           focus:outline-none focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20
+           transition-all placeholder:text-slate-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-white
+           bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500
+           shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium
+           text-slate-300 bg-navy-800/70 border border-slate-700/60 hover:text-white
+           hover:border-cyan-400/40 hover:bg-navy-800 transition-all active:scale-[0.98] disabled:opacity-50;
+  }
+}
+
+/* Recharts dark tooltip polish */
+.recharts-default-tooltip {
+  background: rgba(7, 13, 31, 0.96) !important;
+  border: 1px solid rgba(34, 211, 238, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.7) !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(148, 163, 184, 0.08);
+}
+
+/* Native date input icon colour for dark mode */
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(0.2) hue-rotate(165deg);
+  cursor: pointer;
+}
